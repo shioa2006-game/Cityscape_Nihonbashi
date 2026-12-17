@@ -1,0 +1,8 @@
+* text=auto
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.hdr binary
+*.jpg binary
+*.png binary
+# Preserve the generated bundles byte for byte and omit inline base64 from diffs.
+/index.html binary linguist-generated=true
+/comparison.html binary linguist-generated=true

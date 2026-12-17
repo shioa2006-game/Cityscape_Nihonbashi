@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#121e27">
+<title>日本橋 ｜ 東京・中央通りを歩く</title>
+<!--STYLE-->
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="crest" viewBox="0 0 56 56">
+  <circle cx="28" cy="28" r="26" fill="#c44331" stroke="none"/>
+  <g fill="none" stroke="#fff7ea" stroke-width="1.7">
+   <path d="M7 30q21-12 42 0M7 26q21-12 42 0M12 20v8m8-11v8m16-8v8m8-5v8M28 12v13"/>
+   <path d="M10 36q8-14 18 0 10-14 18 0M13 39q4-2 8 0t8 0 8 0 6 0M18 43q4 2 8 0t8 0h3"/>
+  </g><path d="M26 11h4v3h-4z" stroke="none" fill="#fff7ea"/>
+ </symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.35"/><path d="M12 1.7v2.1M12 20.2v2.1M1.7 12h2.1m16.4 0h2.1M4.7 4.7l1.5 1.5m11.6 11.6 1.5 1.5M4.7 19.3l1.5-1.5M17.8 6.2l1.5-1.5"/></symbol>
+ <symbol id="evening" viewBox="0 0 24 24"><path d="M2 17h20M5 20h14M6 14a6 6 0 0 1 12 0M12 2v3M2.7 6.6l2.2 2M21.3 6.6l-2.2 2M1 13h2m18 0h2"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14a9.1 9.1 0 0 1-11-11 9.12 9.12 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><path d="M4 6h3m4 0h9M4 12h10m4 0h2M4 18h4m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="normal" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.2" y="1.7" width="13.6" height="20.6" rx="6.8"/><path d="M12 6v4"/></symbol>
+ <symbol id="cam" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V7q0-1 1-1Z"/><circle cx="12" cy="13" r="4.5"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M4 16l8-8 8 8"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></symbol>
+</svg>
+
+<canvas id="view" tabindex="0" aria-label="日本橋と中央通りの3D街並み"></canvas>
+<main id="hud">
+ <header>
+  <div class="identity"><svg class="stamp"><use href="#crest"/></svg><div><h1>日本橋</h1><span>NIHONBASHI &nbsp; / &nbsp; TOKYO</span></div></div>
+  <nav aria-label="表示メニュー">
+    <div id="time" class="glass">
+     <button data-time="0" aria-label="昼" aria-pressed="true" title="昼"><svg><use href="#sun"/></svg></button>
+     <button data-time="1" aria-label="夕方" aria-pressed="false" title="夕方"><svg><use href="#evening"/></svg></button>
+     <button data-time="2" aria-label="夜" aria-pressed="false" title="夜"><svg><use href="#moon"/></svg></button>
+    </div>
+    <button id="prefs" class="glass circle" title="設定・操作方法" aria-label="設定・操作方法"><svg><use href="#settings"/></svg></button>
+    <button id="expand" class="glass circle" title="全画面 (F)" aria-label="全画面"><svg><use href="#full"/></svg></button>
+  </nav>
+ </header>
+ <div id="reticle"></div>
+ <button id="radar" title="場所を選ぶ (M)" aria-label="現在地と場所の選択"><canvas id="minimap" width="336" height="336"></canvas></button>
+ <div id="location"><span><svg><use href="#pin"/></svg><b id="here">三越前</b></span><small id="street">中央通り</small></div>
+ <div id="hints" class="glass">
+   <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><i>移動</i></span>
+   <span><svg><use href="#mouse"/></svg><i id="look">ドラッグで見回す</i></span>
+   <span><kbd id="mod">Shift</kbd><i id="dash">走る</i></span>
+ </div>
+ <div id="actions">
+   <button id="photo" class="glass circle" title="写真を保存 (P)" aria-label="写真を保存"><svg><use href="#cam"/></svg></button>
+   <button id="go" class="glass"><svg><use href="#map"/></svg>場所を選ぶ</button>
+ </div>
+ <div id="stick"><span></span></div>
+ <div id="lift"><button class="circle glass" aria-label="上昇"><svg><use href="#up"/></svg></button><button class="circle glass" aria-label="下降"><svg><use href="#down"/></svg></button></div>
+</main>
+<div id="notice" aria-live="polite"></div>
+<dialog id="places">
+ <div class="head"><h2>場所を選ぶ</h2><button class="circle close" aria-label="閉じる"><svg><use href="#x"/></svg></button></div>
+ <div id="list"></div>
+</dialog>
+<dialog id="options">
+ <div class="head"><h2>散策の設定</h2><button class="circle close" aria-label="閉じる"><svg><use href="#x"/></svg></button></div>
+ <div class="row"><label>移動方法</label><div id="mode" class="switch"><button aria-pressed="true">徒歩</button><button aria-pressed="false">自由飛行</button></div></div>
+ <div class="row"><label>画質</label><div id="quality" class="switch"><button aria-pressed="false">軽量</button><button aria-pressed="true">高画質</button><button aria-pressed="false">最高</button></div></div>
+ <div class="row"><label for="sensitivity">視点の感度</label><input type="range" min="25" max="180" value="90" id="sensitivity"></div>
+ <div class="row"><label for="fov">視野角</label><output id="degrees">66°</output><input type="range" min="40" max="88" value="66" id="fov"></div>
+ <div class="row"><label for="walkers">通行人</label><input id="walkers" type="checkbox" checked></div>
+ <details open><summary>操作方法</summary>
+  <p class="keys">WASD で移動、Shift で加速。ドラッグまたは矢印キーで見回せます。画面をクリックするとマウスの動きに合わせて視点が変わります。Esc で解除します。</p>
+  <p class="keys">自由飛行は E で上昇、Q で下降。G で徒歩に戻ります。H で表示の切替、M で場所選択、P で撮影。</p>
+  <p class="touch">左下のスティックで移動、画面のドラッグで視点を変えます。飛行中は右側の上下ボタンで高さを調整できます。</p>
+ </details>
+ <details><summary>この街並みについて</summary><p>日本橋を中心に中央通りの景観を再構成した3Dモデルです。建物の外観や店舗、位置関係には創作を含みます。</p><p>周辺建物は国土交通省「3D都市モデル（Project PLATEAU）東京都中央区・千代田区（2025年度）」を加工して使用。空と路面は Poly Haven の CC0 素材です。</p></details>
+</dialog>
+<div id="load">
+ <svg class="stamp"><use href="#crest"/></svg><h2>日本橋</h2><span>NIHONBASHI &nbsp; / &nbsp; TOKYO</span>
+ <div class="track"><div></div></div><p>街並みを読み込んでいます</p>
+</div>
+<!--SCRIPT-->
+</body></html>

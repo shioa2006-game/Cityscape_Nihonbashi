@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日本橋を歩く　改修前後の比較</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#11191d;color:#f7f5ed;font-family:"Yu Gothic UI","Meiryo",sans-serif}
+main{width:min(96vw,1480px,calc(160svh - 260px));min-width:min(96vw,780px);margin:0 auto;padding:14px 0}
+header,nav,.caption{display:flex;align-items:center;gap:1rem}
+header{justify-content:space-between;margin-bottom:10px}
+h1{font:600 24px "Yu Mincho",serif;letter-spacing:.16em;margin:0}
+h1 small{font:500 12px system-ui;color:#b8c6ca;margin-left:16px;letter-spacing:.08em}
+a{font-size:14px;color:#efcf99;text-decoration:none}
+a:hover{text-decoration:underline}
+nav{gap:.35rem;flex-wrap:wrap;margin:0 0 12px}
+button{font:inherit;font-size:14px;color:#e3e9eb;background:transparent;border:none;cursor:pointer;padding:.46rem .95rem;border-radius:4px}
+button[aria-pressed=true]{background:#f0e7d5;color:#1b292e;font-weight:600}
+button:hover:not([aria-pressed=true]){background:#29363b}
+figure{position:relative;width:100%;margin:0;aspect-ratio:8/5;overflow:hidden;background:#202d33;--split:45%;isolation:isolate;user-select:none}
+img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#past{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.rule{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;box-shadow:0 0 4px #0009}
+.grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:41px;height:41px;border:2px solid #fff;border-radius:50%;background:#17232dcc;box-shadow:0 2px 8px #0005;display:grid;place-items:center}
+b{position:absolute;top:16px;background:#102029ce;padding:6px 12px;font-size:13px;letter-spacing:.08em;border-radius:3px}
+#l{left:16px}
+#r{right:16px;background:#f5eee2ee;color:#132027}
+input{opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0;position:absolute;inset:0;touch-action:pan-y}
+figure:focus-within .grip{background:#194e60}
+.caption{justify-content:space-between;color:#ced9dc;font-size:14px;line-height:1.6;margin:10px 0}
+.caption span:last-child{font-size:12px;color:#9fb1b7;white-space:nowrap}
+@media(max-width:780px){main{width:100%;padding-top:16px}
+header,nav,.caption{margin-left:12px;margin-right:12px}
+.caption{align-items:start;flex-direction:column;gap:.25rem}
+h1{font-size:20px}h1 small{display:block;margin:5px 0}
+button{font-size:13px;padding:.5rem .72rem} b{top:8px;padding:4px 7px;font-size:11px}#l{left:9px}#r{right:9px}.grip{width:33px;height:33px}}
+</style>
+<main>
+<header><h1>日本橋を歩く<small>改修前後の比較</small></h1><a href="index.html">3Dで散策する　↗</a></header>
+<nav aria-label="比較する場面"></nav>
+<figure>
+<img id="now" alt="改修後"><img id="past" alt="改修前">
+<b id="l">改修前</b><b id="r">改修後</b>
+<div class="rule"><div class="grip"><svg viewBox="0 0 30 24" width="30" height="24" fill="none" stroke="white" stroke-width="2"><path d="m11 7-5 5 5 5m8-10 5 5-5 5"/></svg></div></div>
+<input type="range" aria-label="改修前の画像を表示する割合" min="0" max="100" value="45">
+</figure>
+<div class="caption"><span id="note" aria-live="polite"></span><span>同じ視点で撮影　｜　左右にドラッグして比較</span></div>
+</main>
+<script>
+const data=/*SHOTS*/
+const $=s=>document.querySelector(s),range=$('input')
+function show(i){
+ const [text,note,before,after]=data[i]
+ $('#past').src=before;$('#now').src=after
+ $('#past').alt=text+'　改修前';$('#now').alt=text+'　改修後'
+ $('#note').textContent=note
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+}
+function slide(){
+ $('figure').style.setProperty('--split',range.value+'%')
+ $('#l').hidden=range.value<17
+ $('#r').hidden=range.value>83
+}
+data.forEach(([name],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=()=>show(i)
+ $('nav').append(b)
+})
+range.oninput=slide
+show(0);slide()
+</script>
+</html>

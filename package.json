@@ -1,0 +1,13 @@
+{
+  "name": "cityscape-nihonbashi",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "export": "python -X utf8 export/build.py",
+    "test": "node build.cjs && python -X utf8 tests/walk.py && python -X utf8 tests/smoke.py"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.11",
+    "three": "^0.180.0"
+  }
+}
